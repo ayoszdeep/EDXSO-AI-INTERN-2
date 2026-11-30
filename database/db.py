@@ -2,23 +2,44 @@
 Database connection and initialization module for Scholarship Intelligence Crawler.
 """
 import json
+import os
+import shutil
 import sqlite3
 from pathlib import Path
+from typing import Optional
 from config.settings import DB_PATH, SOURCE_REGISTRY_PATH
 
 
-def get_connection(db_path: Path = DB_PATH) -> sqlite3.Connection:
+def get_db_path() -> Path:
+    """Return database path, copying to writable /tmp directory if running on Vercel."""
+    if os.environ.get("VERCEL"):
+        tmp_db = Path("/tmp") / "scholarships.db"
+        if not tmp_db.exists() and DB_PATH.exists():
+            tmp_db.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(DB_PATH, tmp_db)
+        return tmp_db
+    return DB_PATH
+
+
+def get_connection(db_path: Optional[Path] = None) -> sqlite3.Connection:
     """Returns a configured SQLite connection with foreign keys enabled and dict-like rows."""
+    if db_path is None:
+        db_path = get_db_path()
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
-    conn.execute("PRAGMA journal_mode = WAL;")
+    try:
+        conn.execute("PRAGMA journal_mode = WAL;")
+    except Exception:
+        pass
     return conn
 
 
-def initialize_database(db_path: Path = DB_PATH, recreate: bool = False):
+def initialize_database(db_path: Optional[Path] = None, recreate: bool = False):
     """Initializes tables using schema.sql and loads source registry."""
+    if db_path is None:
+        db_path = get_db_path()
     if recreate and db_path.exists():
         db_path.unlink()
 
