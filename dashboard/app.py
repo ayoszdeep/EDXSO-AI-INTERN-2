@@ -1,7 +1,7 @@
 """
 Scholarship Intelligence Dashboard.
-A Streamlit web application providing executive metrics, visual cards,
-evidence inspection, confidence breakdown, and change history audit trails.
+A clean, warm-cream, highly readable Streamlit application providing executive metrics,
+visual scholarship cards, evidence inspection, confidence breakdowns, and change history.
 """
 import json
 import sys
@@ -25,92 +25,92 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Custom Styling for modern executive dark aesthetic
+# Custom Styling for warm cream, clean, highly readable typography
 st.markdown(
     """
     <style>
-    /* Global Styling */
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
     html, body, [class*="css"] {
         font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #0F172A;
     }
 
-    /* Executive Hero Header */
-    .hero-container {
-        background: linear-gradient(135deg, rgba(30, 27, 75, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
-        border: 1px solid rgba(99, 102, 241, 0.25);
-        border-radius: 16px;
-        padding: 24px 28px;
-        margin-bottom: 24px;
-        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    /* Hero Header Card (Warm White with Subtle Border) */
+    .hero-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 22px 26px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
     }
     .hero-title {
-        font-size: 1.85rem;
+        font-size: 1.8rem;
         font-weight: 800;
-        color: #FFFFFF;
+        color: #0F172A;
         letter-spacing: -0.02em;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
     }
     .hero-subtitle {
-        font-size: 0.92rem;
-        color: #94A3B8;
+        font-size: 0.95rem;
+        color: #475569;
         line-height: 1.5;
+        margin-bottom: 10px;
     }
-    .hero-status {
+    .hero-badge {
         display: inline-flex;
         align-items: center;
         gap: 6px;
         padding: 4px 12px;
-        background: rgba(16, 185, 129, 0.15);
-        border: 1px solid rgba(16, 185, 129, 0.3);
+        background: #ECFDF5;
+        border: 1px solid #A7F3D0;
         border-radius: 20px;
-        color: #34D399;
-        font-size: 0.78rem;
+        color: #047857;
+        font-size: 0.8rem;
         font-weight: 600;
-        margin-top: 10px;
     }
 
-    /* KPI Cards */
+    /* KPI Summary Cards */
     .kpi-card {
-        background: #111827;
-        border: 1px solid #1F2937;
-        border-radius: 14px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
         padding: 16px 18px;
-        transition: all 0.2s ease-in-out;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .kpi-card:hover {
-        border-color: rgba(99, 102, 241, 0.4);
         transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
     }
     .kpi-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
     }
     .kpi-label {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: #94A3B8;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #64748B;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.04em;
     }
     .kpi-target {
         font-size: 0.7rem;
         font-weight: 700;
         padding: 2px 7px;
         border-radius: 6px;
-        background: rgba(99, 102, 241, 0.15);
-        color: #818CF8;
-        border: 1px solid rgba(99, 102, 241, 0.25);
+        background: #F1F5F9;
+        color: #475569;
+        border: 1px solid #CBD5E1;
     }
     .kpi-value {
         font-size: 2.1rem;
         font-weight: 800;
-        color: #F8FAFC;
-        line-height: 1;
+        color: #0F172A;
+        line-height: 1.1;
         margin-bottom: 4px;
         font-family: 'JetBrains Mono', monospace;
     }
@@ -121,142 +121,154 @@ st.markdown(
 
     /* Scholarship Visual Cards */
     .sch-card {
-        background: #111827;
-        border: 1px solid #1F2937;
-        border-radius: 14px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
         padding: 20px;
         margin-bottom: 16px;
-        transition: all 0.2s ease;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .sch-card:hover {
-        border-color: #374151;
-        box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.4);
+        border-color: #CBD5E1;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
     .sch-title {
         font-size: 1.15rem;
         font-weight: 700;
-        color: #F1F5F9;
-        margin-bottom: 4px;
+        color: #0F172A;
+        margin-bottom: 3px;
+        line-height: 1.35;
     }
     .sch-provider {
-        font-size: 0.85rem;
-        color: #94A3B8;
+        font-size: 0.88rem;
+        color: #475569;
         margin-bottom: 12px;
+        font-weight: 500;
     }
 
-    /* Pill Badges */
+    /* Badges */
     .badge-gov {
-        background: rgba(59, 130, 246, 0.15);
-        color: #60A5FA;
-        border: 1px solid rgba(59, 130, 246, 0.3);
+        background: #EFF6FF;
+        color: #1D4ED8;
+        border: 1px solid #BFDBFE;
         padding: 3px 9px;
         border-radius: 6px;
         font-size: 0.72rem;
-        font-weight: 600;
+        font-weight: 700;
     }
     .badge-univ {
-        background: rgba(168, 85, 247, 0.15);
-        color: #C084FC;
-        border: 1px solid rgba(168, 85, 247, 0.3);
+        background: #FAF5FF;
+        color: #7E22CE;
+        border: 1px solid #E9D5FF;
         padding: 3px 9px;
         border-radius: 6px;
         font-size: 0.72rem;
-        font-weight: 600;
+        font-weight: 700;
     }
     .badge-csr {
-        background: rgba(245, 158, 11, 0.15);
-        color: #FBBF24;
-        border: 1px solid rgba(245, 158, 11, 0.3);
+        background: #FFFBEB;
+        color: #B45309;
+        border: 1px solid #FDE68A;
         padding: 3px 9px;
         border-radius: 6px;
         font-size: 0.72rem;
-        font-weight: 600;
+        font-weight: 700;
     }
     .badge-ngo {
-        background: rgba(16, 185, 129, 0.15);
-        color: #34D399;
-        border: 1px solid rgba(16, 185, 129, 0.3);
+        background: #ECFDF5;
+        color: #047857;
+        border: 1px solid #A7F3D0;
         padding: 3px 9px;
         border-radius: 6px;
         font-size: 0.72rem;
-        font-weight: 600;
+        font-weight: 700;
     }
     .badge-verified {
-        background: rgba(16, 185, 129, 0.15);
-        color: #34D399;
-        border: 1px solid rgba(16, 185, 129, 0.3);
-        padding: 4px 10px;
-        border-radius: 8px;
-        font-size: 0.75rem;
+        background: #DCFCE7;
+        color: #15803D;
+        border: 1px solid #86EFAC;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.72rem;
         font-weight: 700;
     }
     .badge-review {
-        background: rgba(245, 158, 11, 0.15);
-        color: #FBBF24;
-        border: 1px solid rgba(245, 158, 11, 0.3);
-        padding: 4px 10px;
-        border-radius: 8px;
-        font-size: 0.75rem;
-        font-weight: 700;
-    }
-    .badge-expired {
-        background: rgba(239, 68, 68, 0.15);
-        color: #F87171;
-        border: 1px solid rgba(239, 68, 68, 0.3);
+        background: #FEF3C7;
+        color: #92400E;
+        border: 1px solid #FDE68A;
         padding: 3px 9px;
         border-radius: 6px;
         font-size: 0.72rem;
         font-weight: 700;
     }
     .badge-active {
-        background: rgba(16, 185, 129, 0.15);
-        color: #34D399;
-        border: 1px solid rgba(16, 185, 129, 0.3);
+        background: #ECFDF5;
+        color: #047857;
+        border: 1px solid #A7F3D0;
         padding: 3px 9px;
         border-radius: 6px;
         font-size: 0.72rem;
         font-weight: 700;
     }
     .badge-soon {
-        background: rgba(245, 158, 11, 0.15);
-        color: #FBBF24;
-        border: 1px solid rgba(245, 158, 11, 0.3);
+        background: #FFFBEB;
+        color: #B45309;
+        border: 1px solid #FDE68A;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.72rem;
+        font-weight: 700;
+    }
+    .badge-expired {
+        background: #FEE2E2;
+        color: #B91C1C;
+        border: 1px solid #FCA5A5;
         padding: 3px 9px;
         border-radius: 6px;
         font-size: 0.72rem;
         font-weight: 700;
     }
 
-    /* Evidence Box */
+    /* Evidence Quote Box */
     .evidence-quote-box {
-        background: #090D16;
-        border-left: 3px solid #6366F1;
-        border-radius: 8px;
+        background: #F8FAFC;
+        border-left: 4px solid #2563EB;
+        border-radius: 6px;
         padding: 12px 16px;
-        font-size: 0.85rem;
-        color: #E2E8F0;
+        font-size: 0.88rem;
+        color: #1E293B;
         font-style: italic;
         margin: 8px 0;
+        line-height: 1.5;
     }
     .evidence-meta {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         color: #64748B;
-        word-break: break-all;
+        margin-top: 6px;
     }
 
-    /* Diff styling */
+    /* Mutation Diff Box */
+    .diff-box {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
     .diff-old {
-        color: #F87171;
+        color: #DC2626;
         text-decoration: line-through;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.82rem;
+        font-size: 0.85rem;
     }
     .diff-new {
-        color: #34D399;
+        color: #16A34A;
         font-weight: 700;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.82rem;
+        font-size: 0.85rem;
     }
     </style>
     """,
@@ -276,17 +288,17 @@ with st.sidebar:
     st.markdown(
         """
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-            <div style="background: linear-gradient(135deg, #4F46E5, #06B6D4); width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🎓</div>
+            <div style="background: #2563EB; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: white;">🎓</div>
             <div>
-                <div style="font-weight: 800; font-size: 1rem; color: #FFFFFF;">EDXSO Crawler</div>
-                <div style="font-size: 0.72rem; color: #94A3B8;">Primary Source Intelligence</div>
+                <div style="font-weight: 800; font-size: 1.05rem; color: #0F172A;">EDXSO Crawler</div>
+                <div style="font-size: 0.75rem; color: #64748B;">Scholarship Intelligence Platform</div>
             </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    st.markdown("### ⚡ Live Crawler Actions")
+    st.markdown("##### ⚡ Live Crawler Actions")
 
     col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
@@ -306,9 +318,9 @@ with st.sidebar:
                 st.rerun()
 
     st.markdown("---")
-    st.markdown("### 🔍 Search & Filters")
+    st.markdown("##### 🔍 Search & Filters")
 
-    search_query = st.text_input("Keyword Search", placeholder="e.g. Reliance, IIT, Pragati, SC/ST, Merit")
+    search_query = st.text_input("Search keywords", placeholder="e.g. Reliance, IIT, Pragati, SC/ST, Merit")
 
     provider_type = st.selectbox(
         "Provider Category",
@@ -350,28 +362,24 @@ with st.sidebar:
     st.caption("EDXSO AI Engineer Intern • Assignment 2 • 100% Free & Open-Source")
 
 
-# ----------------- EXECUTIVE HERO HEADER -----------------
+# ----------------- HERO HEADER CARD -----------------
 st.markdown(
     """
-    <div class="hero-container">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
-            <div>
-                <div class="hero-title">Scholarship Intelligence & Verification Platform</div>
-                <div class="hero-subtitle">
-                    Automated Primary Source Crawler &bull; Verbatim HTML Evidence Dossiers &bull; Deterministic 100-Point Scoring &bull; Mutation Tracking
-                </div>
-                <div class="hero-status">
-                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
-                    Continuous Intelligence Engine &bull; Zero Paid API Dependencies
-                </div>
-            </div>
+    <div class="hero-card">
+        <div class="hero-title">Scholarship Intelligence & Verification Platform</div>
+        <div class="hero-subtitle">
+            An automated intelligence crawler discovering authentic Indian education funding opportunities with official primary-source evidence, cryptographic snapshots, and change tracking.
+        </div>
+        <div class="hero-badge">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
+            Continuous Intelligence Engine &bull; Zero Paid API Dependencies
         </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# ----------------- TOP KPI METRIC CARDS -----------------
+# ----------------- TOP KPI SUMMARY METRICS -----------------
 metrics = repo.get_metrics()
 
 c1, c2, c3, c4, c5, c6 = st.columns(6)
@@ -384,7 +392,7 @@ with c1:
                 <span class="kpi-label">Discovered</span>
                 <span class="kpi-target">Target 20+</span>
             </div>
-            <div class="kpi-value" style="color: #60A5FA;">{metrics['total_discovered']}</div>
+            <div class="kpi-value" style="color: #2563EB;">{metrics['total_discovered']}</div>
             <div class="kpi-desc">Total Schemes Indexed</div>
         </div>
         """,
@@ -397,10 +405,10 @@ with c2:
         <div class="kpi-card">
             <div class="kpi-header">
                 <span class="kpi-label">Verified</span>
-                <span class="kpi-target" style="color: #34D399; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.25);">Target 15+</span>
+                <span class="kpi-target" style="color: #15803D; background: #DCFCE7; border-color: #86EFAC;">Target 15+</span>
             </div>
-            <div class="kpi-value" style="color: #34D399;">{metrics['verified_count']}</div>
-            <div class="kpi-desc">Primary Source Evidence</div>
+            <div class="kpi-value" style="color: #15803D;">{metrics['verified_count']}</div>
+            <div class="kpi-desc">Primary Source Checked</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -412,9 +420,9 @@ with c3:
         <div class="kpi-card">
             <div class="kpi-header">
                 <span class="kpi-label">Score ≥95%</span>
-                <span class="kpi-target" style="color: #C084FC; background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.25);">Target 10+</span>
+                <span class="kpi-target" style="color: #7E22CE; background: #FAF5FF; border-color: #E9D5FF;">Target 10+</span>
             </div>
-            <div class="kpi-value" style="color: #C084FC;">{metrics['above_95_count']}</div>
+            <div class="kpi-value" style="color: #7E22CE;">{metrics['above_95_count']}</div>
             <div class="kpi-desc">Avg {metrics['average_confidence']:.1f}% Confidence</div>
         </div>
         """,
@@ -427,9 +435,9 @@ with c4:
         <div class="kpi-card">
             <div class="kpi-header">
                 <span class="kpi-label">Source Types</span>
-                <span class="kpi-target" style="color: #38BDF8; background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.25);">Target 3+</span>
+                <span class="kpi-target" style="color: #0369A1; background: #E0F2FE; border-color: #BAE6FD;">Target 3+</span>
             </div>
-            <div class="kpi-value" style="color: #38BDF8;">{metrics['provider_types_count']}</div>
+            <div class="kpi-value" style="color: #0369A1;">{metrics['provider_types_count']}</div>
             <div class="kpi-desc">Gov / Univ / CSR / NGO</div>
         </div>
         """,
@@ -442,10 +450,10 @@ with c5:
         <div class="kpi-card">
             <div class="kpi-header">
                 <span class="kpi-label">Mutations</span>
-                <span class="kpi-target" style="color: #FBBF24; background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.25);">Target 2+</span>
+                <span class="kpi-target" style="color: #B45309; background: #FEF3C7; border-color: #FDE68A;">Target 2+</span>
             </div>
-            <div class="kpi-value" style="color: #FBBF24;">{metrics['total_changes']}</div>
-            <div class="kpi-desc">Field Audits Tracked</div>
+            <div class="kpi-value" style="color: #B45309;">{metrics['total_changes']}</div>
+            <div class="kpi-desc">Tracked Changes</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -457,24 +465,24 @@ with c6:
         <div class="kpi-card">
             <div class="kpi-header">
                 <span class="kpi-label">Expired</span>
-                <span class="kpi-target" style="color: #F87171; background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.25);">Target 2+</span>
+                <span class="kpi-target" style="color: #B91C1C; background: #FEE2E2; border-color: #FCA5A5;">Target 2+</span>
             </div>
-            <div class="kpi-value" style="color: #F87171;">{metrics['expired_count']}</div>
-            <div class="kpi-desc">Lifecycle Flagged</div>
+            <div class="kpi-value" style="color: #B91C1C;">{metrics['expired_count']}</div>
+            <div class="kpi-desc">Closed Cycles Flagged</div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
+st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
 
 # ----------------- TABS NAVIGATION -----------------
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    f"🎓 Scholarship Explorer ({metrics['total_discovered']})",
-    f"⚡ Change & Mutation Log ({metrics['total_changes']})",
-    "📊 Diversity & Intelligence Analytics",
-    "🛡️ Verification Engine Rules",
-    "🎯 Evaluator Audit Matrix & Viva Q&A",
+    f"🎓 All Scholarships ({metrics['total_discovered']})",
+    f"⚡ Change Detection & History ({metrics['total_changes']})",
+    "📊 Source & Analytics",
+    "🛡️ Verification Rules",
+    "🎯 Teacher & Evaluator Guide",
 ])
 
 
@@ -513,30 +521,30 @@ with tab1:
 
     top_row_c1, top_row_c2 = st.columns([3, 1])
     with top_row_c1:
-        st.markdown(f"#### Showing {len(scholarships)} Matching Opportunities")
+        st.markdown(f"#### Showing {len(scholarships)} Matching Scholarships")
     with top_row_c2:
         view_mode = st.radio(
             "View Format",
-            ["Cards View (Detailed Dossiers)", "Table View (Compact)"],
+            ["Cards View (Readable)", "Table View (Compact)"],
             horizontal=True,
             label_visibility="collapsed",
         )
 
     if not scholarships:
-        st.warning("No scholarships match the current filter criteria. Try adjusting the search query or slider.")
+        st.info("No scholarships match the current filter criteria. Try adjusting the search query or slider.")
     else:
-        # 1. CARDS VIEW (DEFAULT - HIGHLY RECOMMENDED)
+        # 1. CARDS VIEW (DEFAULT - CLEAN, BEAUTIFUL, SCROLLABLE)
         if "Cards" in view_mode:
-            st.caption("Scroll smoothly through all scholarship schemes below. Expand any card to inspect official evidence quotes and score breakdown.")
+            st.caption("Scroll through the verified scholarships below. Click 'View Evidence Dossier' on any card to inspect official source proof.")
             
-            with st.container(height=680):
+            with st.container(height=700):
                 for s in scholarships:
                     sch_id = s["id"]
                     v_badge = '<span class="badge-verified">VERIFIED</span>' if s["verification_status"] == "VERIFIED" else '<span class="badge-review">NEEDS REVIEW</span>'
                     t_badge = get_type_badge(s.get("source_type") or s.get("provider_type", "GOVERNMENT"))
                     l_badge = get_lifecycle_badge(s["lifecycle_status"])
                     score = s["confidence_score"]
-                    score_color = "#34D399" if score >= 95 else ("#FBBF24" if score >= 80 else "#F87171")
+                    score_color = "#15803D" if score >= 95 else ("#B45309" if score >= 80 else "#B91C1C")
 
                     benefit_txt = s.get("benefit") or s.get("benefit_description") or (f"INR {s['amount']:,}" if s.get("amount") else "As per official scheme rules")
                     deadline_txt = s.get("deadline") or "Not specified in official circular"
@@ -557,25 +565,25 @@ with tab1:
                                     <div class="sch-provider">🏛️ {s['provider']}</div>
                                 </div>
                                 <div style="text-align: right; min-width: 100px;">
-                                    <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase; font-weight: 600;">Confidence</div>
+                                    <div style="font-size: 0.72rem; color: #64748B; text-transform: uppercase; font-weight: 700;">Confidence</div>
                                     <div style="font-size: 1.5rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: {score_color};">
                                         {score:.1f}%
                                     </div>
                                 </div>
                             </div>
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; background: rgba(15, 23, 42, 0.6); padding: 12px; border-radius: 8px; border: 1px solid #1F2937; font-size: 0.8rem; margin-bottom: 8px;">
-                                <div><span style="color: #64748B;">💰 Financial Benefit:</span> <strong style="color: #F1F5F9;">{benefit_txt}</strong></div>
-                                <div><span style="color: #64748B;">📅 Deadline:</span> <strong style="color: #F1F5F9; font-family: monospace;">{deadline_txt}</strong></div>
-                                <div><span style="color: #64748B;">👨‍👩‍👦 Family Income:</span> <strong style="color: #F1F5F9;">{income_txt}</strong></div>
-                                <div><span style="color: #64748B;">🎓 Course / Level:</span> <strong style="color: #F1F5F9;">{s.get('course_level') or 'Open to eligible students'}</strong></div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; background: #F8FAFC; padding: 12px 14px; border-radius: 8px; border: 1px solid #E2E8F0; font-size: 0.82rem; margin-bottom: 8px;">
+                                <div><span style="color: #64748B;">💰 Financial Benefit:</span> <strong style="color: #0F172A;">{benefit_txt}</strong></div>
+                                <div><span style="color: #64748B;">📅 Deadline:</span> <strong style="color: #0F172A; font-family: monospace;">{deadline_txt}</strong></div>
+                                <div><span style="color: #64748B;">👨‍👩‍👦 Family Income:</span> <strong style="color: #0F172A;">{income_txt}</strong></div>
+                                <div><span style="color: #64748B;">🎓 Course / Level:</span> <strong style="color: #0F172A;">{s.get('course_level') or 'Open to eligible students'}</strong></div>
                             </div>
                         </div>
                         """,
                         unsafe_allow_html=True,
                     )
 
-                    # Inline expandable Evidence & Breakdown
-                    with st.expander(f"🔍 Inspect Evidence Dossier & 100-Point Score for Scheme #{sch_id} — {s['name'][:55]}..."):
+                    # Inline expandable Evidence Dossier
+                    with st.expander(f"🔍 View Evidence Dossier & Score for Scheme #{sch_id} — {s['name'][:55]}..."):
                         col_dt1, col_dt2 = st.columns([1, 1])
 
                         with col_dt1:
@@ -625,7 +633,7 @@ with tab1:
                                     f"""
                                     <div class="evidence-quote-box">
                                         "{ev.get('evidence_text') or ev.get('evidence_quote') or 'Verified in primary content snapshot'}"
-                                        <div class="evidence-meta" style="margin-top: 6px;">
+                                        <div class="evidence-meta">
                                             Field: <strong>{ev.get('field_name', 'claim').upper()}</strong> &bull; Method: <strong>{ev.get('extraction_method', 'VERBATIM_EXACT_MATCH')}</strong> &bull; SHA-256: <code>{ev.get('content_hash') or ev.get('raw_snapshot_hash') or 'archived'}</code>
                                         </div>
                                     </div>
@@ -685,15 +693,15 @@ with tab2:
             for ch in all_changes:
                 st.markdown(
                     f"""
-                    <div style="background: #111827; border: 1px solid #1F2937; border-radius: 12px; padding: 16px; margin-bottom: 12px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <div style="font-weight: 700; font-size: 0.95rem; color: #F1F5F9;">{ch['scholarship_name']}</div>
+                    <div class="diff-box">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <div style="font-weight: 700; font-size: 0.95rem; color: #0F172A;">{ch['scholarship_name']}</div>
                             <div style="font-size: 0.75rem; color: #64748B; font-family: monospace;">Detected: {ch['detected_at']}</div>
                         </div>
-                        <div style="font-size: 0.8rem; color: #94A3B8; margin-bottom: 8px;">
-                            Field Modified: <span style="background: rgba(245, 158, 11, 0.15); color: #FBBF24; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-family: monospace;">{ch['field_name']}</span>
+                        <div style="font-size: 0.8rem; color: #475569; margin-bottom: 8px;">
+                            Field Modified: <span style="background: #FEF3C7; color: #B45309; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-family: monospace;">{ch['field_name']}</span>
                         </div>
-                        <div style="display: flex; gap: 16px; font-size: 0.85rem; background: #0B0F19; padding: 10px 14px; border-radius: 8px; border: 1px solid #1E293B;">
+                        <div style="display: flex; gap: 16px; font-size: 0.85rem; background: #F8FAFC; padding: 10px 14px; border-radius: 8px; border: 1px solid #E2E8F0;">
                             <div><span style="color: #64748B;">Old Value:</span> <span class="diff-old">{ch['old_value']}</span></div>
                             <div style="color: #64748B;">&rarr;</div>
                             <div><span style="color: #64748B;">New Value:</span> <span class="diff-new">{ch['new_value']}</span></div>
@@ -834,7 +842,7 @@ with tab5:
             """
             **Defense & Proof:**
             * Every single scholarship in this database is tied to a **real, archived HTML snapshot** stored on disk in `data/raw_pages/` with a cryptographic **SHA-256 fingerprint** recorded in the `evidence_items` database table.
-            * You can inspect any card in **Tab 1**, click **'Inspect Evidence Dossier'**, and click the **Official Source URL** link to visit the live government (`scholarships.gov.in`, `ugc.gov.in`) or university portal (`academics.iitd.ac.in`).
+            * You can inspect any card in **Tab 1**, click **'View Evidence Dossier'**, and click the **Official Source URL** link to visit the live government (`scholarships.gov.in`, `ugc.gov.in`) or university portal (`academics.iitd.ac.in`).
             * You can also prove reproducibility right now: click the **'🔄 Trigger Crawl'** button in the sidebar or run `python main.py crawl` from the terminal to watch the pipeline discover, parse, verify, and store records from scratch.
             """
         )
@@ -899,4 +907,3 @@ with tab5:
             3. **Data Integrity:** We enforce `PRAGMA foreign_keys = ON;`, ensuring that evidence items and change mutation logs maintain strict referential integrity with the parent `scholarships` table.
             """
         )
-
