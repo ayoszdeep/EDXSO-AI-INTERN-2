@@ -4,9 +4,16 @@ A Streamlit web application providing metrics, search, evidence inspection,
 confidence breakdown, and change history audit trails.
 """
 import json
+import sys
 from datetime import datetime
+from pathlib import Path
 import pandas as pd
 import streamlit as st
+
+# Ensure project root is in sys.path for cloud deployment
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from database.repository import ScholarshipRepository
 from crawler.pipeline import ScholarshipCrawlerPipeline
