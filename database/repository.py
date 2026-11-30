@@ -16,11 +16,29 @@ def utc_now_iso() -> str:
 class ScholarshipRepository:
     def __init__(self, conn: Optional[sqlite3.Connection] = None):
         self._external_conn = conn
+        self._shared_conn = conn if conn else get_connection()
 
     def _get_conn(self) -> sqlite3.Connection:
-        if self._external_conn:
-            return self._external_conn
-        return get_connection()
+        if self._shared_conn is None:
+            self._shared_conn = get_connection()
+        return self._shared_conn
+
+    def close(self):
+        if self._shared_conn and not self._external_conn:
+            try:
+                self._shared_conn.close()
+            except Exception:
+                pass
+            self._shared_conn = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.close()
+
+    def __del__(self):
+        self.close()
 
     # --- Sources ---
     def get_source_by_domain(self, domain: str) -> Optional[dict]:

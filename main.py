@@ -27,6 +27,7 @@ def cmd_init_db(args):
     initialize_database(recreate=args.recreate)
     repo = ScholarshipRepository()
     sources = repo.get_all_sources()
+    repo.close()
     print(f"[+] Database ready with {len(sources)} official source domains classified.")
 
 
@@ -43,17 +44,23 @@ def cmd_discover(args):
 def cmd_crawl(args):
     print_banner()
     pipeline = ScholarshipCrawlerPipeline()
-    res = pipeline.run_crawler(use_search=not args.no_search, verbose=True)
-    return res
+    try:
+        res = pipeline.run_crawler(use_search=not args.no_search, verbose=True)
+        return res
+    finally:
+        pipeline.repo.close()
 
 
 def cmd_test_changes(args):
     print_banner()
     print("[*] Running controlled change-detection test replay with versioned snapshots...")
     pipeline = ScholarshipCrawlerPipeline()
-    res = pipeline.replay_change_test(verbose=True)
-    print("[+] Change detection test completed successfully.")
-    return res
+    try:
+        res = pipeline.replay_change_test(verbose=True)
+        print("[+] Change detection test completed successfully.")
+        return res
+    finally:
+        pipeline.repo.close()
 
 
 def cmd_schedule(args):
